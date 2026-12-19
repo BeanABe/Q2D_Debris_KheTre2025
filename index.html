@@ -276,7 +276,7 @@ html.solo{overflow:hidden}
 <p>Sediment was reported at YesHUE Eco at about 07:00 on 27 October. The model was not calibrated to this time.</p></section></div>
 <div class="pn" id="p-pt" role="tabpanel" aria-labelledby="t-pt" hidden><section class="band fill"><h2>(b) One cell over the 48 hours</h2>
 <div class="sub"><span id="ph"></span><div class="g"><button id="pfb" aria-pressed="true" title="Show the flow path from this cell on the terrain">Flow path</button><button id="home">Go to YesHUE Eco</button></div></div><p id="pf"></p><div id="pts"></div></section>
-<section class="band line two"><p>The factor of safety is the lowest value reached since the start of the run. Velocity is the speed of the flow and the sediment it carries, with each horizontal component limited to 5 m/s. The terrain is colored by velocity only where the water is over 0.05 m deep; elsewhere the value is marked as shallow. Surface water includes water standing in closed hollows of the DEM.</p><p>The flow path and the moving streaks follow the main direction of the flow between cells, averaged over three hourly results. In deep, almost level water this direction changes from hour to hour and is uncertain. Streaks are drawn where the flow is at least 0.05 m deep, about 25 times faster than the model velocity. Brown means 5% or more sediment by volume. The path starts at the selected cell and ends where the flow collects or stops, or at the edge of the model area. It is the path of the flow at that hour and does not track the soil released from the cell.</p></section></div>
+<section class="band line two"><p>The factor of safety is the lowest value reached since the start of the run. Velocity is the speed of the flow and the sediment it carries, with each horizontal component limited to 5 m/s. The terrain is colored by velocity only where the water is over 0.05 m deep; elsewhere the value is marked as shallow. Surface water includes water standing in closed hollows of the DEM.</p><p>The flow path and the moving streaks follow the main direction of the flow between cells, averaged over three hourly results. In deep, almost level water this direction changes from hour to hour and is uncertain. The direction of the streaks is also averaged over neighboring cells. Streaks are drawn where the flow is at least 0.05 m deep. Faster flow has faster and longer streaks, but their length, width, speed and color are drawn for visibility, not to scale. Brown means 5% or more sediment by volume. The path starts at the selected cell and ends where the flow collects or stops, or at the edge of the model area. It is the path of the flow at that hour and does not track the soil released from the cell.</p></section></div>
 <div class="pn" id="p-se" role="tabpanel" aria-labelledby="t-se" hidden><section class="band fill"><h2>(b) Terrain section from A to A′</h2>
 <div class="g sb"><button id="dr" aria-pressed="false">Draw a section</button><button data-s="0">Along the valley</button><button data-s="1">Across the valley</button><button id="fly">Fly along</button></div>
 <div class="nums n3"><div><span>Length</span><b id="s0"></b></div><div><span>Deepest erosion</span><b id="s1v"></b></div><div><span>Thickest deposit</span><b id="s2v"></b></div></div>
@@ -1631,7 +1631,7 @@ const JA={
 "Drag to move the map. Click a cell to read its value.":"ドラッグで移動。メッシュをクリックすると値を表示します。",
 "Drag to move the map. Tap a cell to read its value.":"ドラッグで移動。メッシュをタップすると値を表示します。",
 "Tap the model to show the controls.":"画面をタップすると操作ボタンが表示されます。",
-"Flow at the selected hour, about 25 times faster. Brown: 5% or more sediment by volume.":"選択時刻の流れ（約25倍速）。茶色：土砂の体積濃度が5%以上。",
+"Flow at the selected hour. Length, width, speed and color are drawn for visibility, not to scale. Brown: 5% or more sediment by volume.":"選択時刻の流れ。線の長さ、太さ、速さ、色は見やすさのための表現で、実際の縮尺ではありません。茶色：土砂の体積濃度が5%以上。",
 "Column {i}, row {j}: DEM elevation {z} m, {v} at {h} on {d} October.":"列{i}・行{j}：DEM標高 {z} m、{v}（10月{d}日 {h}）。",
 "lowered {v} m":"{v} m低下",
 "raised {v} m":"{v} m上昇",
@@ -1678,7 +1678,7 @@ const JA={
 "ends where the flow collects":"流れが集まる地点で終わります",
 "ends where the flow stops":"流れが止まる地点で終わります",
 "The factor of safety is the lowest value reached since the start of the run. Velocity is the speed of the flow and the sediment it carries, with each horizontal component limited to 5 m/s. The terrain is colored by velocity only where the water is over 0.05 m deep; elsewhere the value is marked as shallow. Surface water includes water standing in closed hollows of the DEM.":"安全率は、解析開始から選択時刻までの最小値（最小安全率）です。流速は流れとそれが運ぶ土砂の速度で、水平2成分の上限をそれぞれ5 m/sとしています。流速による着色は水深が0.05 mを超える範囲に限り、それ以外の値には「水深小」と付記しています。表流水には、DEMの窪地にたまった水も含まれます。",
-"The flow path and the moving streaks follow the main direction of the flow between cells, averaged over three hourly results. In deep, almost level water this direction changes from hour to hour and is uncertain. Streaks are drawn where the flow is at least 0.05 m deep, about 25 times faster than the model velocity. Brown means 5% or more sediment by volume. The path starts at the selected cell and ends where the flow collects or stops, or at the edge of the model area. It is the path of the flow at that hour and does not track the soil released from the cell.":"流下経路と動く線は、メッシュ間の主な流向に沿って描いています。流向は、1時間ごとの結果3回分の平均です。水深が大きく水面がほぼ水平な場所では、流向が時刻ごとに変わるため不確実です。動く線は水深0.05 m以上の範囲に描き、モデルの流速の約25倍の速さで動かしています。茶色は、土砂の体積濃度が5%以上であることを示します。流下経路は選択メッシュから始まり、流れが集まる地点か止まる地点、または解析領域の端で終わります。これはその時刻の流れの経路であり、選択メッシュから崩壊した土砂を追跡したものではありません。",
+"The flow path and the moving streaks follow the main direction of the flow between cells, averaged over three hourly results. In deep, almost level water this direction changes from hour to hour and is uncertain. The direction of the streaks is also averaged over neighboring cells. Streaks are drawn where the flow is at least 0.05 m deep. Faster flow has faster and longer streaks, but their length, width, speed and color are drawn for visibility, not to scale. Brown means 5% or more sediment by volume. The path starts at the selected cell and ends where the flow collects or stops, or at the edge of the model area. It is the path of the flow at that hour and does not track the soil released from the cell.":"流下経路と動く線は、メッシュ間の主な流向に沿って描いています。流向は、1時間ごとの結果3回分の平均です。水深が大きく水面がほぼ水平な場所では、流向が時刻ごとに変わるため不確実です。動く線の向きは、さらに周囲のメッシュの流向とも平均しています。動く線は水深0.05 m以上の範囲に描いています。流れが速いほど線も速く長くなりますが、線の長さ、太さ、速さ、色は見やすさのための表現で、実際の縮尺ではありません。茶色は、土砂の体積濃度が5%以上であることを示します。流下経路は選択メッシュから始まり、流れが集まる地点か止まる地点、または解析領域の端で終わります。これはその時刻の流れの経路であり、選択メッシュから崩壊した土砂を追跡したものではありません。",
 "(b) Terrain section from A to A′":"(b) 地形断面 A-A′",
 "Draw a section":"断面を指定",
 "Along the valley":"谷の縦断",
@@ -2035,7 +2035,7 @@ function scene(fresh){
  const rg=new T.BufferGeometry();rg.setAttribute('position',new T.BufferAttribute(rp,3));const rm=new T.LineSegments(rg,new T.LineBasicMaterial({color:0x2d5f8f,transparent:true,opacity:.5}));rm.frustumCulled=false;rm.visible=false;sc.add(rm);
  let wet=0;const rain=()=>{if(calm.matches||flat)return;rm.visible=true;run.rain=(t,dt)=>{if(flat)return false;const on=S.rain&&S.k?RAIN[S.k-1]/117:0;wet+=(on-wet)*Math.min(1,dt*4);if(!S.rain&&wet<.02){wet=0;rm.visible=false;return false}
   const c=Math.round(RN*Math.min(1,wet));for(let i=0;i<c;i++){const a=i*4,b=i*6;rs[a+1]-=900*dt*rs[a+3];if(rs[a+1]<-250)rs[a+1]+=950;const x=rs[a],y=rs[a+1],z=rs[a+2];rp[b]=x;rp[b+1]=y;rp[b+2]=z;rp[b+3]=x-5;rp[b+4]=y+38*rs[a+3];rp[b+5]=z-4}rg.attributes.position.needsUpdate=true;rg.setDrawRange(0,c*2)};kick()};
- // ribbons with a constant width on the screen: streaks of the moving flow, and the flow path of the selected cell
+ // ribbon with a constant width on the screen: the flow path of the selected cell
  const RU={res:{value:new T.Vector2(1,1)},wd:{value:3},ey:{value:1},map:{value:0}};
  const ribbon=(n,w)=>{const q=new T.InstancedBufferGeometry();q.setAttribute('position',new T.BufferAttribute(new Float32Array([0,-1,0,1,-1,0,1,1,0,0,1,0]),3));q.setIndex([0,1,2,0,2,3]);for(const a of['A','B','K'])q.setAttribute(a,new T.InstancedBufferAttribute(new Float32Array(n*3),3));q.instanceCount=0;
   const m=new T.Mesh(q,new T.ShaderMaterial({transparent:true,depthWrite:false,side:T.DoubleSide,uniforms:{...RU,wd:{value:w}},
@@ -2045,29 +2045,74 @@ function scene(fresh){
      vec2 d=(b.xy/b.w-a.xy/a.w)*res;float l=length(d);d=l>1e-3?d/l:vec2(1.,0.);vec4 p=mix(a,b,position.x);p.xy+=vec2(-d.y,d.x)*position.y*wd*(.45+.55*al)/res*p.w;gl_Position=p;}`,
    fragmentShader:`varying float s,al,co;void main(){vec3 c=co<.5?vec3(.043,.341,.769):co<1.5?vec3(.357,.173,.024):vec3(.882,.114,.455);float e=smoothstep(.52,.68,abs(s));gl_FragColor=vec4(mix(c,vec3(1.),e),al*(1.-.35*e)*(1.-smoothstep(.9,1.,abs(s))));}`}));
   m.frustumCulled=false;m.visible=false;sc.add(m);return m};
- const W0=()=>el.clientWidth,H0=()=>el.clientHeight,MP=touch?800:1600,TL=8,SPEED=25,STEP=.05,mvm=ribbon(MP*(TL-1),5),pam=ribbon(2400,5.5),pend=marker(0xe11d74,7,0);pend.visible=false;pam.renderOrder=2;mvm.renderOrder=1;
- const rib3=(W,H)=>{RU.res.value.set(W,H);RU.ey.value=ey;RU.map.value=flat?1:0;mvm.material.uniforms.wd.value=5*U();pam.material.uniforms.wd.value=5.5*U();const on=S.tab==='pt'&&S.path&&!!PATH&&grow===1;pam.visible=pend.visible=on;if(on){const n=PATH[PATH.length-1];pend.position.set(px(n%NX),wy(Z[n])+6,pz(Math.floor(n/NX)));if(flat)pend.position.y=1105}};
+ const W0=()=>el.clientWidth,H0=()=>el.clientHeight,pam=ribbon(2400,5.5),pend=marker(0xe11d74,7,0);pend.visible=false;pam.renderOrder=2;
+ const rib3=(W,H)=>{RU.res.value.set(W,H);RU.ey.value=ey;RU.map.value=flat?1:0;mvm.material.uniforms.wd.value=(touch?5.5:7)*U();pam.material.uniforms.wd.value=5.5*U();const on=S.tab==='pt'&&S.path&&!!PATH&&grow===1;pam.visible=pend.visible=on;if(on){const n=PATH[PATH.length-1];pend.position.set(px(n%NX),wy(Z[n])+6,pz(Math.floor(n/NX)));if(flat)pend.position.y=1105}};
  const put=(a,i,x,z,y)=>{a[i]=px(x);a[i+1]=bil(Z,x,z)+y;a[i+2]=pz(z)};
  // between two cell centers the line bends through the middle of each pair, so it stays inside the cells of the path
  const bend=(a,b,c,u)=>{const f=i=>{const A=i(a),B=i(b),C=i(c),p=(A+B)/2,q=(B+C)/2;return(1-u)*(1-u)*p+2*u*(1-u)*B+u*u*q};return[f(n=>n%NX),f(n=>Math.floor(n/NX))]};
  const path=()=>{if(PATH){const g=pam.geometry,A=g.attributes.A,B=g.attributes.B,K=g.attributes.K,c=[[PATH[0]%NX,Math.floor(PATH[0]/NX)]];for(let i=1;i<PATH.length-1;i++)for(const u of[0,.33,.67])c.push(bend(PATH[i-1],PATH[i],PATH[i+1],u));const e=PATH[PATH.length-1];c.push([e%NX,Math.floor(e/NX)]);
    const n=Math.min(2400,c.length-1);for(let i=0;i<n;i++){put(A.array,i*3,...c[i],3);put(B.array,i*3,...c[i+1],3);K.array.set([1,1,2],i*3)}A.needsUpdate=B.needsUpdate=K.needsUpdate=true;g.instanceCount=n}ask()};
- // streaks: each one goes from cell to cell with the speed of the flow there, along one of the two main directions
- const P=Array.from({length:MP},()=>({on:false,h:new Float32Array(TL*2)}));let FD=null,acc=0;
- const field=()=>{FD=null;const k=S.k,still=calm.matches;if(still){delete run.mv;for(const p of P)p.on=false;lay();ask()}if(!S.mv||!k||!W2||!Q.vel||!Q.water)return;const d=W2.dir[k],cn=W2.conc[k],w=Q.water.q[k],wa=Q.water.at,ve=Q.vel.q[k],va=Q.vel.at,sp=new Float32Array(N),id=[],cu=[];let s=0;
-  for(let n=0;n<N;n++){if(d[n]===255||wa[w[n]]<.05-1e-9||va[ve[n]]<.05)continue;const c=cn[n]*W2.step,b=c>=SED;if(S.mv===2&&!b)continue;sp[n]=va[ve[n]]+Q.vel.step/2;s+=b?1+3*Math.min(1,c*wa[w[n]]):1;id.push(n);cu.push(s)}
-  FD={d,cn,sp,id,cu,s,want:Math.min(MP,Math.round(id.length*1.1))};if(still){for(let i=0;i<30;i++)step(STEP,true);lay();ask()}else flowRun()};
- const born=(p,any)=>{const x=Math.random()*FD.s;let a=0,b=FD.cu.length-1;while(a<b){const m=(a+b)>>1;FD.cu[m]<x?a=m+1:b=m}const n=FD.id[a],d=FD.d[n];p.a=n;p.b=n;p.c=next(n,-1);if(p.c<0)return;p.u=.5;p.t=0;p.v=[n];p.end=1.2+Math.random()*2.6;if(any)p.t=Math.random()*p.end*.6;p.on=true;p.dy=false;p.s=FD.cn[n]*W2.step>=SED?1:0;const i=n%NX,j=(n-i)/NX;for(let q=0;q<TL;q++){p.h[q*2]=i;p.h[q*2+1]=j}};
- const next=(n,from)=>{const d=FD.d[n];if(d===255||!FD.sp[n])return-1;const s=((d>>6)+4.5)/8;let m=to(n,Math.random()<s?d&7:d>>3&7);if(m===from)m=to(n,d&7);return m===from?-1:m};
- const step=(dt,any)=>{let live=0;for(const p of P){if(p.on){live++;p.t+=dt;if(p.t>p.end+.35){p.on=false;live--;continue}
-   if(!p.dy){let go=(FD&&FD.sp[p.b]||0)*SPEED*dt/D;while(go>0){const L=.5*(Math.hypot(p.a%NX-p.b%NX,Math.floor(p.a/NX)-Math.floor(p.b/NX))+Math.hypot(p.c%NX-p.b%NX,Math.floor(p.c/NX)-Math.floor(p.b/NX)))||.5,r=(1-p.u)*L;if(go<r){p.u+=go/L;break}go-=r;const c=FD?next(p.c,p.b):-1;if(c<0){p.u=1;p.dy=true;p.t=Math.max(p.t,p.end);break}if(p.v.includes(c)){p.u=1;p.dy=true;p.t=Math.max(p.t,p.end);break}p.v.push(p.b);if(p.v.length>8)p.v.shift();p.a=p.b;p.b=p.c;p.c=c;p.u=0;p.s=FD.cn[p.b]*W2.step>=SED?1:0}if(!FD||!FD.sp[p.b]){p.dy=true;p.t=Math.max(p.t,p.end)}}
-   const x=bend(p.a,p.b,p.c,p.u);p.h.copyWithin(2,0,TL*2-2);p.h[0]=x[0];p.h[1]=x[1]}}
-  if(FD&&FD.s)for(const p of P){if(live>=FD.want)break;if(!p.on){born(p,any);if(p.on)live++}}return live};
- const lay=()=>{const g=mvm.geometry,A=g.attributes.A,B=g.attributes.B,K=g.attributes.K;let n=0;for(const p of P){if(!p.on)continue;const f0=Math.min(1,p.t/.3)*Math.min(1,Math.max(0,(p.end+.35-p.t)/.35));let x0=p.h[0],y0=p.h[1];
-   for(let q=1;q<TL;q++){const x=p.h[q*2],y=p.h[q*2+1];if(Math.abs(x-x0)+Math.abs(y-y0)<.01)continue;const i=n*3;put(A.array,i,x,y,3);put(B.array,i,x0,y0,3);K.array[i]=f0*(1-q/(TL-1));K.array[i+1]=f0*(1-(q-1)/(TL-1));K.array[i+2]=p.s;n++;x0=x;y0=y}}
-  A.needsUpdate=B.needsUpdate=K.needsUpdate=true;g.instanceCount=n;mvm.visible=n>0};
+ // trails of the moving flow. Where they run, their direction, start, end and color come from the model (flow.json, water.json, vel.json).
+ // Drawn for the eye, not to scale: length, width, color strength and speed (9 cells per second at 5 m/s, slow flow less slowed than it should be).
+ // They follow a direction field interpolated between the cells, so they have no corners, and are joined strips that get thinner to the tail.
+ // One point in the buffer: x, y, z, opacity (under 0: gap between two trails), share of brown, width
+ const TL=touch?18:20,MP=touch?260:750,HS=touch?.134:.12,TB=new T.InstancedInterleavedBuffer(new Float32Array((MP*(TL+2)+3)*6).fill(-1),6,1);TB.setUsage(T.DynamicDrawUsage);
+ const mvm=(()=>{const q=new T.InstancedBufferGeometry();q.setAttribute('position',new T.BufferAttribute(new Float32Array([0,-1,0,1,-1,0,1,1,0,0,1,0]),3));q.setIndex([0,1,2,0,2,3]);[['P',0],['A',6],['Ka',9],['B',12],['Kb',15],['N',18]].forEach(([n,o])=>q.setAttribute(n,new T.InterleavedBufferAttribute(TB,3,o)));q.instanceCount=0;
+  const m=new T.Mesh(q,new T.ShaderMaterial({transparent:true,depthWrite:false,side:T.DoubleSide,uniforms:{...RU,wd:{value:6}},
+   vertexShader:`uniform vec2 res;uniform float wd,ey,map;attribute vec3 P,A,Ka,B,Kb,N;varying float s,al,co;
+    vec4 at(vec3 p){vec4 m=modelViewMatrix*vec4(p.x,(p.y-230.)*ey,p.z,1.);if(map>.5)m.z+=60.;else m.xyz*=1.-min(.5,10./length(m.xyz));return projectionMatrix*m;}
+    vec2 to(vec4 a,vec4 b){vec2 d=(b.xy/b.w-a.xy/a.w)*res;float l=length(d);return l>.02?d/l:vec2(0.);}
+    void main(){vec4 a=at(A),b=at(B);if(Ka.x<0.||Kb.x<0.||a.w<=0.||b.w<=0.){gl_Position=vec4(2.,2.,2.,1.);return;}
+     bool e=position.x>.5;vec2 d=to(a,b),o=e?to(b,at(N)):to(at(P),a);if(dot(o,o)<.5)o=d;vec2 t=d+o;t=dot(t,t)>.4?normalize(t):d;
+     vec3 k=e?Kb:Ka;al=k.x;co=k.y;s=position.y;vec4 p=e?b:a;p.xy+=vec2(-t.y,t.x)*position.y*k.z*wd/max(.7,dot(t,d))/res*p.w;gl_Position=p;}`,
+   fragmentShader:`varying float s,al,co;void main(){float r=abs(s);vec3 c=mix(vec3(0.,.235,.82),vec3(.31,.115,.0),co),l=mix(vec3(.16,.55,1.),vec3(.62,.3,.07),co);c=mix(c,l,.55*(1.-smoothstep(.0,.42,r)));
+    float e=smoothstep(.56,.74,r);gl_FragColor=vec4(mix(c,vec3(1.),e),al*(1.-.3*e)*(1.-smoothstep(.84,1.,r)));}`}));
+  m.frustumCulled=false;m.visible=false;m.renderOrder=1;sc.add(m);return m})();
+ const P=Array.from({length:MP},()=>({on:false,h:new Float32Array(TL*5)}));let FD=null,thin=1;
+ const FV=new Float32Array(N*4),FW=new Float32Array(N*4),FO=new Uint8Array(N),SF=new Float32Array(N);let ease2=0;   // FV, FW: direction and speed (cells per second), brown, width, shown now and at the selected hour; SF: level of the water surface
+ const aim=n=>{const d=FD.d[n],s=((d>>6)+4.5)/8,a=d&7,b=d>>3&7;return[s*NI[a]+(1-s)*NI[b],s*NJ[a]+(1-s)*NJ[b]]};
+ const field=()=>{const k=S.k,still=calm.matches,was=FO.slice();FD=null;FO.fill(0);if(still){delete run.mv;for(const p of P)p.on=false}
+  if(S.mv&&k&&W2&&Q.vel&&Q.water){const d=W2.dir[k],cn=W2.conc[k],w=Q.water.q[k],wa=Q.water.at,ve=Q.vel.q[k],va=Q.vel.at,id=[],cu=[];let s=0;FD={d,id,cu,s};
+   for(let n=0;n<N;n++){if(d[n]===255||wa[w[n]]<.05-1e-9||va[ve[n]]<.05)continue;const c=cn[n]*W2.step,b=c>=SED;if(S.mv===2&&!b)continue;FO[n]=1;SF[n]=Z[n]+(F?F[k][n]/100:0)+wa[w[n]];s+=b?1+3*Math.min(1,c*wa[w[n]]):1;id.push(n);cu.push(s);FW[n*4+2]=b?1:0;FW[n*4+3]=.55+.45*Math.sqrt(Math.min(1,wa[w[n]]*va[ve[n]]/4))}
+   FD.s=s;const raw=new Float32Array(N*2);
+   for(const n of id){const a=aim(n),r=to(n,d[n]&7),b=FO[r]?aim(r):a;let x=a[0]+.7*b[0],y=a[1]+.7*b[1],l=Math.hypot(x,y);if(l<.2){[x,y]=a;l=Math.hypot(x,y)||1}raw[n*2]=x/l;raw[n*2+1]=y/l}
+   // the mean of each cell and its neighbors, four times, weighted by speed x depth: the main stream leads.
+   // Where the directions of neighbors disagree (deep, almost level water), the vectors are averaged over more cells and their net direction is used (ten rounds: smooth, and still the local direction of the model)
+   const qs=n=>wa[w[n]]*(va[ve[n]]+.05);const mixed=id.filter(n=>{let x=0,y=0,c=0;const i=n%NX,j=(n-i)/NX;for(let b=Math.max(0,j-2);b<=Math.min(NY-1,j+2);b++)for(let a=Math.max(0,i-2);a<=Math.min(NX-1,i+2);a++){const m=b*NX+a;if(FO[m]){x+=raw[m*2];y+=raw[m*2+1];c++}}return c>5&&Math.hypot(x,y)/c<.75});
+   let cur2=raw;for(let r=0;r<4;r++){const o=new Float32Array(N*2);for(const n of id){const a=3*qs(n);let x=a*cur2[n*2],y=a*cur2[n*2+1];for(let q=0;q<8;q++){const m=to(n,q);if(!FO[m]||cur2[m*2]*cur2[n*2]+cur2[m*2+1]*cur2[n*2+1]<-.3)continue;const b=qs(m)*(q===1||q===3||q===4||q===6?1:.7);x+=b*cur2[m*2];y+=b*cur2[m*2+1]}const l=Math.hypot(x,y)||1;o[n*2]=x/l;o[n*2+1]=y/l}cur2=o}
+   if(mixed.length){let e=new Float32Array(N*2);for(const n of id){const a=qs(n);e[n*2]=a*raw[n*2];e[n*2+1]=a*raw[n*2+1]}for(let r=0;r<10;r++){const o=e.slice();for(const n of mixed){let x=0,y=0,c=0;for(let q=0;q<8;q++){const m=to(n,q);if(FO[m]){x+=e[m*2];y+=e[m*2+1];c++}}o[n*2]=(e[n*2]+x)/(c+1);o[n*2+1]=(e[n*2+1]+y)/(c+1)}e=o}for(const n of mixed){const l=Math.hypot(e[n*2],e[n*2+1]);if(l>1e-6){cur2[n*2]=e[n*2]/l;cur2[n*2+1]=e[n*2+1]/l}}}
+   // in shallow water the direction of the cell itself is sure: the mean may bend it, not turn it back
+   for(const n of id)if(wa[w[n]]<.5){const a=aim(n),l=Math.hypot(a[0],a[1]);if(l>.2&&cur2[n*2]*a[0]+cur2[n*2+1]*a[1]<0){cur2[n*2]=a[0]/l;cur2[n*2+1]=a[1]/l}}
+   for(const n of id){const v=9*Math.pow(Math.min(1,(va[ve[n]]+Q.vel.step/2)/5),.36);FW[n*4]=cur2[n*2]*v;FW[n*4+1]=cur2[n*2+1]*v;if(!was[n]||still)FV.set(FW.subarray(n*4,n*4+4),n*4)}
+   ease2=1.5}
+  if(still){for(let i=0;i<60;i++)step(.05,true);lay();ask()}else if(FD||run.mv)flowRun()};
+ // the field between the cells: only cells with flow count; [2, 3] lead back to them at the edge of the flow
+ const G4=new Float32Array(6),look=(x,y)=>{const i=Math.min(NX-2,Math.max(0,Math.floor(x))),j=Math.min(NY-2,Math.max(0,Math.floor(y))),u=x-i,v=y-j;let W=0;G4.fill(0);
+  for(let q=0;q<4;q++){const a=q&1,b=q>>1,n=(j+b)*NX+i+a;if(!FO[n])continue;const w=(a?u:1-u)*(b?v:1-v),o=n*4;W+=w;G4[0]+=w*FV[o];G4[1]+=w*FV[o+1];G4[2]+=w*(i+a-x);G4[3]+=w*(j+b-y);G4[4]+=w*FV[o+2];G4[5]+=w*FV[o+3]}if(W>1e-4)for(let q=0;q<6;q++)G4[q]/=W;return W>1e-4};
+ const cid=(x,y)=>Math.round(y)*NX+Math.round(x);
+ const born=(p,any)=>{const r=Math.random()*FD.s;let a=0,b=FD.cu.length-1;while(a<b){const m=(a+b)>>1;FD.cu[m]<r?a=m+1:b=m}const n=FD.id[a],i=n%NX;p.x=i+(Math.random()-.5)*.8;p.y=(n-i)/NX+(Math.random()-.5)*.8;look(p.x,p.y);p.vx=G4[0];p.vy=G4[1];p.b=G4[4];p.w=G4[5];p.t=p.out=p.acc=p.run=0;p.x0=p.x;p.y0=p.y;p.look=.6;p.low=1e9;p.end=3+Math.random()*3.5;if(any)p.t=Math.random()*2;p.k=S.k+(S.mv===2?100:0);p.on=true;p.dy=false;point(p,0);for(let q=1;q<TL;q++)p.h.copyWithin(q*5,0,5)};
+ const point=(p,o)=>{const h=p.h;h[o]=px(p.x);h[o+1]=bil(Z,p.x,p.y)+3;h[o+2]=pz(p.y);h[o+3]=p.b;h[o+4]=p.w};
+ const step=(dt,any)=>{let live=0;if(ease2>0){ease2-=dt;const e=ease2<=0?1:1-Math.exp(-dt*4);for(const n of FD?FD.id:[])for(let o=n*4;o<n*4+4;o++)FV[o]+=(FW[o]-FV[o])*e}
+  for(const p of P){if(!p.on)continue;p.t+=dt;
+   if(!p.dy){const c=cid(p.x,p.y);if(p.t>p.end||!FO[c]||!look(p.x,p.y))p.dy=true;
+    else{const v=Math.hypot(G4[0],G4[1]),e=1-Math.exp(-dt*12);p.vx+=(G4[0]+1.2*v*G4[2]-p.vx)*e;p.vy+=(G4[1]+1.2*v*G4[3]-p.vy)*e;p.b+=(G4[4]-p.b)*e;p.w+=(G4[5]-p.w)*e*.5;
+     let x=p.x+p.vx*dt,y=p.y+p.vy*dt;if(!FO[cid(x,y)]){const r=to(c,FD.d[c]&7),a=r%NX-p.x,b=Math.floor(r/NX)-p.y,l=Math.hypot(a,b)||1;if(FO[r]){p.vx=a/l*v;p.vy=b/l*v;x=p.x+p.vx*dt;y=p.y+p.vy*dt}if(!FO[cid(x,y)]){p.dy=true;x=p.x;y=p.y}}
+     p.run+=Math.hypot(x-p.x,y-p.y);p.x=Math.min(NX-1,Math.max(0,x));p.y=Math.min(NY-1,Math.max(0,y));
+     const h=SF[cid(p.x,p.y)];if(h<p.low)p.low=h;else if(h>p.low+1)p.dy=true;   // never up the slope of the water surface
+     if((p.look-=dt)<0){if(Math.hypot(p.x-p.x0,p.y-p.y0)<.5*p.run||p.run<.25)p.dy=true;p.x0=p.x;p.y0=p.y;p.run=0;p.look=.6}}}   // it turns on the spot: the flow collects here, the trail ends
+   if(!FD)p.dy=true;   // Flow was switched off: all trails fade within 0.4 s
+   if(p.dy){p.out+=FD?dt:dt*TL*HS*2;if(p.out>TL*HS*.8){p.on=false;continue}}
+   live++;p.acc+=dt;while(p.acc>=HS){p.acc-=HS;p.h.copyWithin(5,0,(TL-1)*5)}point(p,0)}
+  if(FD&&FD.s){const want=Math.min(MP*thin,FD.id.length*.5);let more=any?MP:Math.ceil(MP*dt*1.5);for(const p of P){if(live>=want||!more)break;if(!p.on){born(p,any);live++;more--}}}return live};
+ const lay=()=>{const A=TB.array;let o=0;for(const p of P){if(!p.on)continue;const h=p.h,f0=Math.min(1,p.t/.35)*Math.max(0,1-p.out/(TL*HS*.8)),r=p.acc/HS,b=o;o+=6;let lx=1e9,lz=0;
+   for(let q=0;q<TL;q++){const i=q*5;if(q&&q<TL-1&&Math.abs(h[i]-lx)+Math.abs(h[i+2]-lz)<.25*D)continue;   // points close together are left out
+    const g=q?q-1+r:0,u=1-g/(TL-1);lx=A[o]=h[i];A[o+1]=h[i+1];lz=A[o+2]=h[i+2];A[o+3]=f0*Math.min(1,u*1.5);A[o+4]=h[i+3];A[o+5]=h[i+4]*Math.min(1,.3+g*.42)*(.25+.75*u);o+=6}
+   for(const[n,i]of[[b,b+6],[o,o-6]]){A[n]=A[i];A[n+1]=A[i+1];A[n+2]=A[i+2];A[n+3]=-1}o+=6}
+  A.fill(-1,o,Math.min(A.length,o+18));TB.updateRange.count=Math.min(A.length,o+18);TB.needsUpdate=true;mvm.geometry.instanceCount=o/6;mvm.visible=o>0};
+ // for the tests: the trails as drawn now, in columns and rows; k: hour in which the trail started, 100 more for sediment only
+ el.trails=()=>P.filter(p=>p.on).map(p=>({end:p.dy,k:p.k,age:p.t,at:Array.from({length:TL},(_,q)=>[p.h[q*5]/D+(NX-1)/2,p.h[q*5+2]/D+(NY-1)/2,p.h[q*5+3]])}));
  calm.addEventListener?.('change',()=>field());
- const flowRun=()=>{if(run.mv)return;acc=0;run.mv=(t,dt)=>{acc+=dt;let live=1,q=0;while(acc>=STEP&&q++<3){acc-=STEP;live=step(STEP)}if(q){lay();V&&(V.mvN=live)}if(!live&&(!FD||!FD.s)){mvm.visible=false;return false}};kick()};
+ const flowRun=()=>{if(run.mv)return;run.mv=(t,dt)=>{const live=step(dt);lay();if(!live&&(!FD||!FD.s)){mvm.visible=false;return false}};kick()};
  // compass: own small scene, seen from the same direction as the terrain; north is -z
  const cs=new T.Scene(),cc=new T.PerspectiveCamera(30,1,.1,50),cl=new T.DirectionalLight(0xffffff,.65);cs.add(new T.AmbientLight(0xffffff,.6));cl.position.set(-1,2,-.6);cs.add(cl);
  const add=(ge,c,f,o)=>{const m=new T.Mesh(ge,new T.MeshLambertMaterial(Object.assign({color:c},o)));f&&f(m);cs.add(m)};
@@ -2161,7 +2206,7 @@ function scene(fresh){
   const q=flat&&{ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];if(q){e.preventDefault();halt();free=true;const g=60/oc.zoom,c=mc.target;setMap(oc.zoom,Math.min(750,Math.max(-750,c.x+q[0]*g)),Math.min(1e3,Math.max(-1e3,c.z+q[1]*g)));return ask()}
   const a={ArrowLeft:-.12,ArrowRight:.12}[e.key];if(!a)return;e.preventDefault();halt();free=true;cam.position.sub(ct.target).applyAxisAngle(new T.Vector3(0,1,0),a).add(ct.target);ct.update();ask()});
  $('rs').onclick=()=>view(S.c==='map'?'map':'persp');$('zi').onclick=()=>zoom(.8);$('zo').onclick=()=>zoom(1.25);$('dim').onclick=$('cam').onclick=e=>{const b=e.target.closest('[data-c]');b&&view(b.dataset.c)};
- V={draw,refit,full:()=>{again=performance.now()+2500;refit()},speed:ms=>{low=ms>30?Math.max(.5,low*.8):ms<18?Math.min(1,low*1.12):low;dens()},sharp:()=>{if(rd.getPixelRatio()<full()-.01){const k=low;low=1;dens();low=k}},read,last:null,view,rain,fly,probe,field,path,label:()=>cv.setAttribute('aria-label',tr((S.c==='map'?'2D map of the Khe Tre catchment colored by {n}. The arrow keys move it.':'3D terrain of the Khe Tre catchment colored by {n}. The left and right arrow keys rotate it.')+' Shift with an arrow key moves the selected cell north, south, east or west.',{n:tr(LAY[S.layer].name)})),words:()=>{tP.d.textContent=tr('Selected cell');tE.d.title=tr('Show the results at YesHUE Eco');sbL=0;for(const t of[tE,tP])t.w=0;refit(350)},mark:()=>{pp=atCell(S.pt);tP.p.set(...pp);ask()},sec:()=>{secMesh();ask()}};
+ V={draw,refit,full:()=>{again=performance.now()+2500;refit()},speed:ms=>{if(ms>60||ms>36&&low<.7)thin=Math.max(.35,thin*.6);else if(ms<18)thin=Math.min(1,thin*1.25);low=ms>30?Math.max(.5,low*.8):ms<18?Math.min(1,low*1.12):low;dens()},sharp:()=>{if(rd.getPixelRatio()<full()-.01){const k=low;low=1;dens();low=k}},read,last:null,view,rain,fly,probe,field,path,label:()=>cv.setAttribute('aria-label',tr((S.c==='map'?'2D map of the Khe Tre catchment colored by {n}. The arrow keys move it.':'3D terrain of the Khe Tre catchment colored by {n}. The left and right arrow keys rotate it.')+' Shift with an arrow key moves the selected cell north, south, east or west.',{n:tr(LAY[S.layer].name)})),words:()=>{tP.d.textContent=tr('Selected cell');tE.d.title=tr('Show the results at YesHUE Eco');sbL=0;for(const t of[tE,tP])t.w=0;refit(350)},mark:()=>{pp=atCell(S.pt);tP.p.set(...pp);ask()},sec:()=>{secMesh();ask()}};
  const c0=S.c;if(c0==='map')S.c='persp';fit();const G=goal(S.c||'persp').slice(0,3);shift(G[2]);cam.position.set(...G[0]);ct.target.set(...G[1]);cam.lookAt(ct.target);ct.update();
  if(fresh&&!calm.matches){grow=.02;const o=G[0];cam.position.set(o[0]*.2-1900,o[1]*1.35,o[2]*1.15);ct.update();iso.forEach(t=>t.e.style.display='none');play1('grow',1900,u=>{grow=Math.max(.02,ease(u))});move(...G,2300,()=>refit())}
  new ResizeObserver(()=>{fit();refit()}).observe(el);document.fonts?.ready.then(()=>refit());fit();V.mark();if(c0==='map')view('map')}
@@ -2172,7 +2217,7 @@ $('rain').onclick=()=>{S.rain=!S.rain;wetOn();show()};
 const flowKey=()=>$('ck4').innerHTML=(S.mv===1?'<i></i>'+tr('Water'):'')+(S.mv?'<i class="s"></i>'+tr('Sediment'):'');
 const move2=(v,quiet)=>{if(noFlow)return;S.mv=v;if(v)S.fk=v;$('mv').value=S.fk;$('fl').setAttribute('aria-pressed',!!v);$('ck4').hidden=!v;flowKey();root.classList.toggle('mov',!!v);arrange();if(timer){stop();play()}
  if(!quiet&&!pen){if(!v)$('pick').textContent=solo?soloHint():HINT;else if(!W2||!Q.vel)$('pick').textContent=tr('Loading the flow directions…');else told2()}if(V){V.field();V.refit(350)}};
-const told2=()=>{if(!pen)$('pick').textContent=tr('Flow at the selected hour, about 25 times faster. Brown: 5% or more sediment by volume.')};
+const told2=()=>{if(!pen)$('pick').textContent=tr('Flow at the selected hour. Length, width, speed and color are drawn for visibility, not to scale. Brown: 5% or more sediment by volume.')};
 $('mv').onchange=e=>move2(+e.target.value);$('fl').onclick=()=>move2(S.mv?0:S.fk);
 $('pal').onchange=e=>{if(S.layer==='fs')S.fp=+e.target.value;else S.pal=+e.target.value;key();paint()};
 const whole=new Promise(r=>document.readyState==='loading'?addEventListener('DOMContentLoaded',r,{once:true}):r());
