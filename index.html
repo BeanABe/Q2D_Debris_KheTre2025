@@ -126,6 +126,21 @@ select{font:500 max(12px,0.9375rem) var(--ff);min-height:2.75rem;padding:0 0.625
 #big{max-width:none;max-height:none;width:100vw;height:100dvh;margin:0;padding:0;border:0;background:#0d1412f2;color:#eef2ef;color-scheme:dark}#big::backdrop{background:#0d1412}#big[open]{display:grid;place-content:center;justify-items:center;gap:.75rem;animation:seen .25s}@keyframes seen{from{opacity:0}}
 #big img{display:block;border-radius:.25rem}#big p{margin:0;padding:0 1rem;max-width:70ch;text-align:center;font-size:max(13px,1rem)}#big button{position:fixed;top:.75rem;right:.75rem;background:#10181ccc;color:#fff;border-color:#7d8c85;font-size:1.25rem}
 @media(prefers-reduced-motion:reduce){#big[open]{animation:none}.ph img{transition:none}.ph button:hover img{transform:none}}
+/* about: two flowcharts in boxes of the page, so that the words wrap and follow the language */
+.fw{display:grid;gap:1.75rem 1.75rem;margin:.25rem 0 1.5rem}.fw h4,.lb h4{margin:0 0 .75rem;font-size:max(13px,1.0625rem);line-height:1.3}.fw h4 small,.lb h4 small{display:block;font-weight:400;font-size:max(12px,.875rem);color:var(--mut)}
+#p-ab{--new:#c2410c;--nw:light-dark(#fff1e8,#3a2417);--hw:light-dark(#e4effc,#152a41);--old:light-dark(#f1f4f2,#222a27)}@supports not (color:light-dark(#000,#fff)){#p-ab{--nw:#fff1e8;--hw:#e4effc;--old:#f1f4f2}}
+.bx{background:var(--old);border:1px solid var(--axis);border-radius:.375rem;padding:.4375rem .625rem .5rem;font-size:max(12px,.8125rem);line-height:1.35;text-align:center}.bx b{display:block;font-size:max(12px,.9375rem)}.bx span{display:block;color:var(--mut);text-wrap:balance}
+.bx span:lang(ja){word-break:auto-phrase}.bx.io{background:none;border-style:dashed}.bx.hand{background:var(--hw);border:2px solid var(--wa)}.bx.new{background:var(--nw);border:2px solid var(--dep);border-left-width:.5rem}.bx.new span,.bx.hand span{color:var(--ink)}
+.dn{display:block;position:relative;justify-self:center;width:2px;min-height:1.125rem;margin:0 auto;background:var(--mut)}.dn:after,.lr:after,.lr:before,.bk:after{content:"";position:absolute;border:.3125rem solid transparent}.dn:after{left:50%;bottom:-.125rem;transform:translateX(-50%);border-top:.5rem solid var(--mut);border-bottom:0}
+.f1{display:grid;grid-template-columns:1fr 1.625rem 1fr}.f1>.w,.f1>.dn:not(.l,.r){grid-column:1/4}.f1>.l{grid-column:1}.f1>.r{grid-column:3}.f1>.dn.g{background:var(--wa)}.f1>.dn.g:after{border-top-color:var(--wa)}.f1>.lr{grid-column:2}.f1>:nth-child(1){grid-row:1}.f1>:nth-child(2){grid-row:2}.f1>:nth-child(3){grid-row:3}.f1>:nth-child(4){grid-row:4}.f1>:nth-child(5){grid-row:4}.f1>:nth-child(6){grid-row:5}.f1>:nth-child(7){grid-row:5}.f1>:nth-child(8){grid-row:5}.f1>:nth-child(9){grid-row:6}.f1>:nth-child(11){grid-row:7}.f1>:nth-child(12){grid-row:8}.f1>:nth-child(13){grid-row:9}.f1>:nth-child(14){grid-row:9}.f1>.dn.g{grid-row:6/9}
+.lr{position:relative;align-self:center;height:2px;margin:0 .3125rem;background:var(--mut)}.lr:after,.lr:before{top:50%;transform:translateY(-50%)}.lr:after{right:-.3125rem;border-left:.4375rem solid var(--mut);border-right:0}.lr:before{left:-.3125rem;border-right:.4375rem solid var(--mut);border-left:0}
+.two2{display:grid;grid-template-columns:1fr 1fr;gap:.75rem}.lp{position:relative;border:1.5px dashed var(--axis);border-radius:.625rem;padding:.625rem 2.125rem .625rem .75rem}#p-ab .lp>p{margin:0 0 .5rem;font-size:max(12px,.8125rem);line-height:1.35;color:var(--mut);max-width:none}#p-ab .lp>.bt{margin:.5rem -1.25rem 0 0;text-align:right}
+.st{position:relative}.bk{position:absolute;right:-1.5rem;top:.875rem;bottom:.875rem;width:1.125rem;border:2px solid var(--dep);border-left:0;border-radius:0 .5rem .5rem 0}.bk:after{left:-.1875rem;top:-.4375rem;border-right:.5rem solid var(--dep);border-left:0}
+.kg{list-style:none;display:grid;gap:.375rem;font-size:max(12px,.875rem);line-height:1.35}.two .kg{padding:0;margin:1.125rem 0}.two .kg li{margin:0;display:flex;align-items:center;gap:.625rem}.kg i{flex:none;width:2rem;height:1.125rem;padding:0}
+.lb{display:grid;gap:.875rem 1.5rem;border-top:3px solid var(--on);padding-top:1rem}.lo2{justify-self:start;align-self:start;background:#fff;border:1px solid var(--grid);border-radius:.375rem;padding:.625rem .875rem}.lo2 img{display:block;height:3.5rem;width:auto}.lb h4{margin-bottom:.5rem;font-size:max(14px,1.1875rem)}
+.go{display:inline-flex;align-items:center;gap:.625rem;min-height:max(44px,2.75rem);padding:.25rem 1rem;border-radius:.375rem;background:var(--on);color:var(--bg);font-weight:700;font-size:max(12px,.9375rem);text-decoration:none}.go:hover span{text-decoration:underline;text-underline-offset:.2rem}.go svg{flex:none;width:1.125rem;height:1.125rem}
+#p-ab h3{margin-top:1.125rem}#p-ab p{max-width:72ch}
+@container(min-width:34rem){.fw{grid-template-columns:1fr 1fr}.lb{grid-template-columns:auto 1fr}}
 /* ---------- layouts. Everything is sized in rem, and the root size follows the screen (reference: 2560 x 1440) ---------- */
 #more,.where{display:none}.about{display:none;margin:0;padding:.75rem 1.25rem 1.25rem;font-size:max(12px,.875rem);color:var(--mut)}
 #clock .y{display:none}#clock i{font-style:normal}#kt{display:block}
@@ -248,7 +263,7 @@ html.solo{overflow:hidden}
 <div class="row r2" id="r2"><div class="grp" id="vg" role="group" aria-labelledby="gv"><span class="gl" id="gv">View</span><div class="g" id="cam"><button id="orb" aria-pressed="false">Orbit</button><button data-c="eco" aria-label="YesHUE Eco" title="YesHUE Eco"><span class="fl">YesHUE Eco</span><span class="sl">Eco</span></button></div></div>
 <div class="grp" role="group" aria-labelledby="gd"><span class="gl" id="gd">Display</span><label class="cs" for="mv"><span>Flow shows</span><select id="mv" aria-label="What the moving flow shows"><option value="1">Water and sediment</option><option value="2">Sediment only</option></select></label><label class="cs" id="cs" for="pal"><span>Color scale</span><select id="pal" aria-label="Color scale"></select></label>
 <label class="ex" for="ex"><span>Height <b id="exv"></b></span><input type="range" id="ex" min="1" max="3" step="0.25" aria-label="Vertical exaggeration"></label></div></div></div></section>
-<main class="b"><p class="ld l2">This page replays, hour by hour, a simulation of the debris flow that reached YesHUE Eco, a tourism facility in the mountains south of Hue City, Vietnam, on 27 October 2025.</p><div class="tabs" role="tablist" aria-label="Panel (b)"><button role="tab" id="t-ov" data-t="ov" aria-controls="p-ov">Overview</button><button role="tab" id="t-pt" data-t="pt" aria-controls="p-pt">Point</button><button role="tab" id="t-se" data-t="se" aria-controls="p-se">Section</button><button role="tab" id="t-ca" data-t="ca" aria-controls="p-ca">Case study</button></div>
+<main class="b"><p class="ld l2">This page replays, hour by hour, a simulation of the debris flow that reached YesHUE Eco, a tourism facility in the mountains south of Hue City, Vietnam, on 27 October 2025.</p><div class="tabs" role="tablist" aria-label="Panel (b)"><button role="tab" id="t-ov" data-t="ov" aria-controls="p-ov">Overview</button><button role="tab" id="t-pt" data-t="pt" aria-controls="p-pt">Point</button><button role="tab" id="t-se" data-t="se" aria-controls="p-se">Section</button><button role="tab" id="t-ca" data-t="ca" aria-controls="p-ca">Case study</button><button role="tab" id="t-ab" data-t="ab" aria-controls="p-ab">About</button></div>
 <div class="pn" id="p-ov" role="tabpanel" aria-labelledby="t-ov"><section class="band fill"><h2>(b) Rainfall and volumes at the selected time</h2>
 <div class="nums"><div><span>Rain in the past hour</span><b id="n0"></b></div><div><span>Cumulative rain</span><b id="n1"></b></div><div><span>Eroded volume</span><b id="n2"></b></div><div><span>Deposited volume</span><b id="n3"></b></div></div>
 <h3 class="ct">Hourly rainfall (mm)</h3>
@@ -295,6 +310,55 @@ html.solo{overflow:hidden}
 <h3>Slope profiles at the survey sites</h3>
 <p>Two failed slopes on the right bank of the same tributary were measured with a laser rangefinder on 17 and 18 June 2026. Site A is steep down to the point where groundwater comes out as a spring, and much gentler below it. Site B, downstream, has no marked break of slope. Both profiles are drawn at the same scale, without vertical exaggeration.</p>
 <div class="pf2"><div><h4>Site A<small id="aA"></small></h4><svg id="fA" role="img" aria-label="Slope profile at Site A, from the upper slope to the stream, with the spring"></svg></div><div><h4>Site B<small id="aB"></small></h4><svg id="fB" role="img" aria-label="Slope profile at Site B, from the scarp to the river, with the sampling point"></svg></div></div>
+</section></div>
+<div class="pn" id="p-ab" role="tabpanel" aria-labelledby="t-ab" hidden><section class="band two"><h2>(b) About the model and the laboratory</h2>
+<h3>The model</h3>
+<p>TAG_FLOW-Q2D_Debris is a numerical model of debris flows. On a grid of square cells, it calculates how heavy rain makes a slope fail, how the released soil and water flow down the valley, and how the flow erodes the ground and leaves deposits on its way.</p>
+<p>It builds on TAG_FLOW, a model developed at Gunma University that shows where and when rain may cause shallow landslides over a wide area.</p>
+<h3>What the new model adds</h3>
+<div class="fw"><div class="fa"><h4>TAG_FLOW<small>Where and when may slopes fail?</small></h4>
+<div class="f1" role="group" aria-label="Flowchart of TAG_FLOW">
+<div class="bx io w"><b>Input</b><span>Rainfall, terrain, soil and groundwater data</span></div>
+<i class="dn" aria-hidden="true"></i>
+<div class="bx w"><b>Infiltration</b><span>How much water enters the soil (Green-Ampt model)</span></div>
+<i class="dn l" aria-hidden="true"></i><i class="dn r" aria-hidden="true"></i>
+<div class="bx l"><b>Groundwater</b><span>The water table rises, and water moves to the next cells</span></div>
+<i class="lr" aria-hidden="true"></i>
+<div class="bx r"><b>Surface water</b><span>Water left on the surface flows downhill</span></div>
+<i class="dn l" aria-hidden="true"></i><i class="dn r g" aria-hidden="true"></i>
+<div class="bx l"><b>Stability</b><span>Factor of safety of each cell, at the base of the soil</span></div>
+<i class="dn l" aria-hidden="true"></i>
+<div class="bx io l"><b>Result</b><span>Cells that may fail, and when</span></div>
+<div class="bx hand r"><b>Surface-water depth</b><span>Passed on every 10 minutes</span></div>
+</div>
+<ul class="kg"><li><i class="bx"></i><span>Step of TAG_FLOW, also part of the new model</span></li><li><i class="bx new"></i><span>Step added in TAG_FLOW-Q2D_Debris</span></li><li><i class="bx hand"></i><span>Surface water passed from TAG_FLOW to the new model</span></li></ul><p>TAG_FLOW ends when a slope becomes unstable, and the ground in it never changes. TAG_FLOW-Q2D_Debris takes the surface water calculated by TAG_FLOW and goes on from there. It returns nothing to TAG_FLOW. At Khe Tre the cells are 12.5 m wide.</p></div>
+<div class="fb"><h4>TAG_FLOW-Q2D_Debris<small>Where does the debris flow go, and how does it change the ground?</small></h4>
+<div class="f2" role="group" aria-label="Flowchart of TAG_FLOW-Q2D_Debris">
+<div class="two2"><div class="bx hand"><b>Surface-water depth</b><span>From TAG_FLOW, every 10 minutes</span></div><div class="bx io"><b>Input</b><span>Rainfall, terrain and soil data</span></div></div>
+<i class="dn" aria-hidden="true"></i>
+<div class="lp"><p>Repeated in steps of 1 second, slower processes less often</p>
+<div class="st"><div class="bx new"><b>Direction and velocity</b><span>How fast the water and sediment move, and where to</span></div>
+<i class="dn" aria-hidden="true"></i>
+<div class="bx "><b>Infiltration</b><span>How much water enters the soil (Green-Ampt model)</span></div>
+<i class="dn" aria-hidden="true"></i>
+<div class="bx "><b>Groundwater</b><span>The water table rises, and water moves to the next cells</span></div>
+<i class="dn" aria-hidden="true"></i>
+<div class="bx "><b>Stability</b><span>Factor of safety of each cell, at several depths</span></div>
+<i class="dn" aria-hidden="true"></i>
+<div class="bx new"><b>Release</b><span>Where a slope fails, its soil and water join the flow</span></div>
+<i class="dn" aria-hidden="true"></i>
+<div class="bx new"><b>Erosion and deposition</b><span>The flow lowers or raises the ground</span></div>
+<i class="dn" aria-hidden="true"></i>
+<div class="bx new"><b>Movement</b><span>The water and sediment move to the next cells</span></div>
+<span class="bk" aria-hidden="true"></span></div><p class="bt">The changed ground is used in the next step</p></div>
+<i class="dn" aria-hidden="true"></i>
+<div class="bx io"><b>Result</b><span>The five layers of this page: elevation change, factor of safety, groundwater, surface water and velocity</span></div>
+</div></div></div>
+<h3>The laboratory</h3>
+<div class="lb"><span class="lo2"><img id="lg" alt="Gunma University"></span><div><h4>Geotechnical Engineering Laboratory<small>Gunma University, Japan</small></h4>
+<p>TAG_FLOW-Q2D_Debris is being developed in this laboratory, which studies the mechanics of soil and ground and uses numerical methods such as the finite element method to predict how the ground and structures deform and fail. The laboratory also writes its own analysis codes and does joint research with public agencies, research institutes and companies.</p>
+<p>Gunma University is a national university in Gunma Prefecture, with campuses in the cities of Maebashi, Kiryu and Ota. Its fields are education, informatics, medicine, and science and technology.</p>
+<a class="go" href="https://geotech.ees.st.gunma-u.ac.jp/" target="_blank" rel="noopener"><span>Website of the laboratory (in Japanese)</span><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 3H3v12h12v-4M10.500 2.500H15.500V7.500M15.500 2.500L8 10"/></svg></a></div></div>
 </section></div>
 <p class="about">Results of the TAG_FLOW-Q2D_Debris model on a 12.5 m DEM, hour by hour from 05:00 on 26 October to 05:00 on 28 October 2025. Study area: Khe Tre Commune, Hue City, Vietnam (16.219392° N, 107.723784° E). Contour interval 20 m. The scale bar is for the center of the view.</p>
 </main></div>
@@ -1388,6 +1452,53 @@ function arrange0(){if(!solo){under=barEnd=0;return}const a=document.querySelect
  const c=document.querySelector('.ctl').offsetHeight;under=u?c+.4*r:0;barEnd=u?0:document.querySelector('.ctl').getBoundingClientRect().left-e.getBoundingClientRect().left;set('--cb',under);set('--pb',u?under+(hz?$('key').offsetHeight+(W<32*r?90*U():0):0)+r:c+1.4*r)}
 // Language. English is the text in the page and in the code; JA gives the Japanese for each English text, {a} stands for a value
 const JA={
+"About":"紹介",
+"(b) About the model and the laboratory":"(b) モデルと研究室の紹介",
+"The model":"モデルについて",
+"TAG_FLOW-Q2D_Debris is a numerical model of debris flows. On a grid of square cells, it calculates how heavy rain makes a slope fail, how the released soil and water flow down the valley, and how the flow erodes the ground and leaves deposits on its way.":"TAG_FLOW-Q2D_Debrisは、土石流の数値解析モデルです。正方形のメッシュ（格子）上で、大雨による斜面崩壊の発生、崩壊した土砂と水の流下、その過程で生じる侵食と堆積を計算します。",
+"It builds on TAG_FLOW, a model developed at Gunma University that shows where and when rain may cause shallow landslides over a wide area.":"土台となるTAG_FLOWは、降雨による表層崩壊がいつ、どこで起こりうるかを広域で示す、群馬大学で開発されたモデルです。",
+"TAG_FLOW ends when a slope becomes unstable, and the ground in it never changes. TAG_FLOW-Q2D_Debris takes the surface water calculated by TAG_FLOW and goes on from there. It returns nothing to TAG_FLOW. At Khe Tre the cells are 12.5 m wide.":"TAG_FLOWが扱うのは斜面が不安定になるまでで、地形は変化しません。TAG_FLOW-Q2D_Debrisは、TAG_FLOWで計算した表流水を受け取り、その先を計算します。計算結果をTAG_FLOWに戻すことはありません。ケーチェーでのメッシュの幅は12.5 mです。",
+"Groundwater":"地下水",
+"What the new model adds":"新しいモデルで加わる計算",
+"Where and when may slopes fail?":"斜面はいつ、どこで崩壊しうるか",
+"Flowchart of TAG_FLOW":"TAG_FLOWの計算フロー図",
+"Flowchart of TAG_FLOW-Q2D_Debris":"TAG_FLOW-Q2D_Debrisの計算フロー図",
+"Input":"入力",
+"Rainfall, terrain, soil and groundwater data":"降雨、地形、土質、地下水のデータ",
+"Infiltration":"降雨浸透",
+"How much water enters the soil (Green-Ampt model)":"地中に浸透する水の量を算定（Green-Amptモデル）",
+"The water table rises, and water moves to the next cells":"地下水位の上昇と隣接メッシュへの側方浸透",
+"Water left on the surface flows downhill":"地表に残った水が斜面を流下",
+"Stability":"安定計算",
+"Factor of safety of each cell, at the base of the soil":"土層底面における各メッシュの安全率",
+"Result":"出力",
+"Cells that may fail, and when":"崩壊しうるメッシュとその時刻",
+"Surface-water depth":"表流水の水深",
+"Passed on every 10 minutes":"10分ごとに引き渡し",
+"Step of TAG_FLOW, also part of the new model":"TAG_FLOWの計算過程（新しいモデルにも含まれる）",
+"Step added in TAG_FLOW-Q2D_Debris":"TAG_FLOW-Q2D_Debrisで加えた計算過程",
+"Surface water passed from TAG_FLOW to the new model":"TAG_FLOWから新しいモデルに引き渡す表流水",
+"Where does the debris flow go, and how does it change the ground?":"土石流はどこへ流れ、地形をどう変えるか",
+"From TAG_FLOW, every 10 minutes":"TAG_FLOWから10分ごとに入力",
+"Rainfall, terrain and soil data":"降雨、地形、土質のデータ",
+"Repeated in steps of 1 second, slower processes less often":"1秒間隔の繰り返し計算（変化の遅い過程は間隔を長くする）",
+"Direction and velocity":"流向と流速",
+"How fast the water and sediment move, and where to":"水と土砂が流れる向きと速さ",
+"Factor of safety of each cell, at several depths":"複数の深さにおける各メッシュの安全率",
+"Release":"崩壊土砂の発生",
+"Where a slope fails, its soil and water join the flow":"崩壊したメッシュの土砂と水が流れに加わる",
+"Erosion and deposition":"侵食と堆積",
+"The flow lowers or raises the ground":"流れによる地盤高の低下と上昇",
+"Movement":"水と土砂の移動",
+"The water and sediment move to the next cells":"水と土砂が隣接メッシュへ移動",
+"The changed ground is used in the next step":"変化した地形を次のステップで使用",
+"The five layers of this page: elevation change, factor of safety, groundwater, surface water and velocity":"このページの5つの表示項目：標高変化量、安全率、地下水位、表流水、流速",
+"The laboratory":"研究室について",
+"Geotechnical Engineering Laboratory":"地盤工学研究室",
+"Gunma University, Japan":"群馬大学",
+"TAG_FLOW-Q2D_Debris is being developed in this laboratory, which studies the mechanics of soil and ground and uses numerical methods such as the finite element method to predict how the ground and structures deform and fail. The laboratory also writes its own analysis codes and does joint research with public agencies, research institutes and companies.":"TAG_FLOW-Q2D_Debrisは、この研究室で開発を進めています。研究室では土と地盤の力学を研究し、有限要素法などの数値解析により、地盤や構造物の変形・破壊を予測しています。解析コードの開発や、官公庁、研究機関、民間企業との共同研究も行っています。",
+"Gunma University is a national university in Gunma Prefecture, with campuses in the cities of Maebashi, Kiryu and Ota. Its fields are education, informatics, medicine, and science and technology.":"群馬大学は群馬県にある国立大学で、前橋市、桐生市、太田市にキャンパスがあります。教育、情報、医学、理工学の分野があります。",
+"Website of the laboratory (in Japanese)":"研究室のウェブサイト",
 "Elevation change":"標高​変化量",
 "elevation change":"標高変化量",
 "Elevation change (m)":"標高変化量 (m)",
@@ -1782,7 +1893,7 @@ function cell(n,final){const i=n%NX,j=(n-i)/NX;if(!pen){if(final)setPt(n);return
  if(!pen.length){if(final){pen=[i,j];ends()}return}
  if(Math.hypot(i-pen[0],j-pen[1])<4){if(final)$('pick').textContent=tr('The two ends are too close. '+CL+' a point at least 50 m away.');return}
  setSec([pen[0],pen[1],i,j]);if(final){draft(false);$('pick').textContent=tr('Section set: {l} m long.',{l:f(SD.len)})}}
-const TABS=['ov','pt','se','ca'];
+const TABS=['ov','pt','se','ca','ab'];
 function tab(t,top){S.tab=t;if(t==='ca')loadCase();for(const q of TABS){$('p-'+q).hidden=q!==t;$('t-'+q).setAttribute('aria-selected',q===t);$('t-'+q).tabIndex=q===t?0:-1}if(t!=='se'&&pen){draft(false);setSec(old)}draw();V&&V.mark();
  if(top&&small){const d=$('p-'+t).getBoundingClientRect().top-document.querySelector('.tabs').getBoundingClientRect().bottom;if(d<0)scrollBy(0,d)}else if(top)document.querySelector('.b').scrollTop=0}   // on a phone a new tab starts at its first line
 document.querySelector('.tabs').onclick=e=>{const b=e.target.closest('button');b&&tab(b.dataset.t,true)};
@@ -2082,6 +2193,7 @@ async function start(d){const fresh=!(d&&d.k!==undefined);if(!fresh)Object.assig
   setSec(S.sec);scene(fresh);V.sec();wetOn();setLayer(S.layer);$('load').remove();show();draw();for(const l of['fs','water','gwh','vel'])await load(l);await flow()}
  catch(e){console.error(e);if($('load')){$('load').style.display='grid';$('msg').textContent=tr('The 3D scene could not be drawn in this browser ({e}). The rainfall and volume charts still work.',{e:e.message})}}}
 // the fixed text of the page, remembered in English: text in the page and the labels of its elements
+$('lg').src=document.querySelector('.logo img').src;
 const TXT=[],ATT=[],T0=document.title;
 {const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);for(let n;n=w.nextNode();){const k=n.data.replace(/\s+/g,' ').trim();if(k&&JA[k]!==undefined&&!n.parentElement.closest('script,style,#lang,#pick,#clock,#key,#pal,#lt,#lx'))TXT.push([n,n.data,k])}
  for(const e of document.body.querySelectorAll('[aria-label],[title],[alt]'))for(const a of['aria-label','title','alt']){const k=e.getAttribute(a);if(k&&JA[k]!==undefined&&!e.closest('#lang'))ATT.push([e,a,k])}}
