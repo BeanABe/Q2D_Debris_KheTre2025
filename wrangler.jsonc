@@ -1,0 +1,9 @@
+{
+  // Author: Vu Le Minh
+  // Cloudflare settings: main goes to q2ddebrisflow.com, every other branch gets its own preview address
+  "name": "q2d-debris-khetre2025",
+  "compatibility_date": "2026-12-16",
+  "observability": { "enabled": true },
+  "assets": { "directory": "." },
+  "previews": {}
+}
