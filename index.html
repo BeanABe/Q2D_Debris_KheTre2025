@@ -110,7 +110,7 @@ select{font:500 max(12px,0.9375rem) var(--ff);min-height:2.75rem;padding:0 0.625
 /* ---------- layouts. Everything is sized in rem, and the root size follows the screen (reference: 2560 x 1440) ---------- */
 #more,.where{display:none}.about{display:none;margin:0;padding:.75rem 1.25rem 1.25rem;font-size:max(12px,.875rem);color:var(--mut)}
 #clock .y{display:none}#clock i{font-style:normal}#kt{display:block}
-.a{container:pa/inline-size}.chips{flex-wrap:nowrap}.ct.pt{flex-wrap:nowrap}.pt b{white-space:nowrap}.chips button{flex:0 1 auto;white-space:nowrap}
+.a{container:pa/inline-size}.chips{flex-wrap:nowrap}.ct.pt{flex-wrap:nowrap}.pt b{white-space:nowrap;flex:none}.chips button{flex:0 1 auto;white-space:nowrap}
 /* upright screens: the model stays in view while the charts scroll under it */
 html{font-size:clamp(15px,1.3vw,30px)}
 .a{position:sticky;top:0;z-index:5;height:var(--ah);display:flex;flex-direction:column;box-shadow:0 2px 10px #0003;--ah:clamp(24rem,62svh,100svh - 8rem)}#view{flex:1;min-height:0}.chips,.ctl,.a h2{flex:none}
@@ -205,6 +205,9 @@ html.solo{overflow:hidden}
 #full span{display:none}@media(pointer:coarse){html:not(.solo) #tools #full{width:auto;display:flex;align-items:center;gap:.4rem;padding:0 .7rem;font-size:max(12px,.85rem)}html:not(.solo) #full span{display:inline}}
 @media(pointer:fine){.solo.idle #pick{opacity:0;visibility:hidden}}
 @media(prefers-reduced-motion:reduce){.solo .chips,.solo .ctl,.solo #tools,.solo #pick,#clock,#key,#loc{transition:none}}
+/* narrow screens in full screen: the date goes to a second line before it reaches the buttons; in Japanese the control row is tighter, so that the options button stays in it */
+@media(max-width:350px) and (pointer:fine){.solo .hz #clock{max-width:calc(100% - 13rem);word-break:keep-all}}
+@media(max-width:379px){.solo.rows:lang(ja) .ctl .row{gap:.3rem!important}.solo.rows:lang(ja) .ctl #play{min-width:3.2rem;padding:0 .4rem}.solo.rows:lang(ja) .ctl #prev,.solo.rows:lang(ja) .ctl #next{padding:0 .2rem}.solo.rows:lang(ja) .ctl #more{padding:0 .3rem}.solo.rows:lang(ja) #time{flex-basis:2.5rem;min-width:0}}
 </style></head><body>
 <header class="dark"><div><h1>Khe Tre debris flow, October 2025</h1>
 <p>Results of the TAG_FLOW-Q2D_Debris model on a 12.5 m DEM, hour by hour from 05:00 on 26 October to 05:00 on 28 October.</p><div class="where">Khe Tre Commune, Hue City, Vietnam<br> 16.219392° N, 107.723784° E</div></div>
