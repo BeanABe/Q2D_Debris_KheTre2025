@@ -154,7 +154,7 @@ html{font-size:clamp(15px,1.3vw,30px)}
 @media(min-aspect-ratio:11/10) and (min-width:560px) and (min-height:481px){
  html{font-size:max(clamp(12px,min(.8889vw,1.7778vh),16px),min(.625vw,1.2308vh));height:100%}
  body{height:100%;display:flex;flex-direction:column}header{flex:none}
- .cols{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr)}
+ .cols{flex:1;min-height:0;display:grid;position:relative;--wb:41.6667%;grid-template-columns:minmax(0,1fr) var(--wb)}
  .a{position:relative;top:auto;height:auto;min-height:0;box-shadow:none}.tabs{top:0;flex:none}
  .b{overflow-y:auto;min-height:0;display:flex;flex-direction:column}
  .pn{flex:1 0 auto;display:flex;flex-direction:column}.pn>.band{flex:none}.pn>.fill{flex:1 0 auto;display:flex;flex-direction:column}
@@ -256,6 +256,20 @@ html.solo{overflow:hidden}
 #full span{display:none}@media(pointer:coarse){html:not(.solo) #view:not(.pd) #tools #full{width:auto;display:flex;align-items:center;gap:.4rem;padding:0 .7rem;font-size:max(12px,.85rem)}html:not(.solo) #view:not(.pd) #full span{display:inline}}
 @media(pointer:fine){.solo.idle #pick{opacity:0;visibility:hidden}}
 @media(prefers-reduced-motion:reduce){.solo .chips,.solo .ctl,.solo #tools,.solo #pick,#clock,#key,#loc{transition:none}}
+/* the 3D panel in two widths: standard, and wide with a low header, so that the frame is also taller. The button stands in the gap between the cards and the text */
+#wd{display:none}
+@media(min-aspect-ratio:11/10) and (min-width:560px) and (min-height:481px){
+ html:not(.solo) #wd{display:grid;place-items:center;position:absolute;z-index:6;top:50%;right:calc(var(--wb) - 1.25rem);transform:translateY(-50%);width:2rem;min-width:0;height:5rem;padding:0;border:0;background:none;touch-action:manipulation}
+ #wd span{display:grid;place-items:center;width:1.25rem;height:3.5rem;border-radius:.625rem;background:var(--bg);color:var(--ink);border:1px solid var(--axis);opacity:.75;transition:opacity .2s}#wd:hover span,#wd:focus-visible span{opacity:1}#wd svg{width:.75rem;height:.75rem}.wide #wd svg{transform:rotate(180deg)}
+ .wide .cols{--wb:max(34%,min(41.6667%,380px))}
+ .wide header{padding:.375rem 1.25rem}.wide header p{display:none}.wide h1{font-size:max(12px,1.375rem);margin:0}.wide .logo{padding:.2rem .5rem}.wide .logo img{height:1.875rem}
+ .wide .l2{display:block;flex:none;margin:0;padding:.75rem 1.25rem 0;font-size:max(12px,.875rem);line-height:1.45;color:var(--mut)}.wide .about{display:block}
+ .wide .tabs button{white-space:nowrap;padding:0 .625rem}
+ .wide .a h2{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);padding:0}.wide #lx{display:none}html.wide:not(.solo) .chips{padding-top:.625rem}
+ html.wide:not(.solo) .ctl{position:relative;padding-top:.5rem}
+ html.wide:not(.solo) #pick{position:absolute;z-index:7;left:var(--wx,50%);bottom:var(--wk,8.4rem);transform:translateX(-50%);width:max-content;max-width:var(--ww,calc(100% - 2rem));min-height:0;padding:.4rem .8rem;border-radius:.4rem;background:#10181ce6;color:#fff;opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s;pointer-events:none}html.wide:not(.solo) #pick.on{opacity:1;visibility:visible}}
+@media(min-aspect-ratio:11/10) and (min-width:560px) and (min-height:481px) and (pointer:fine){.wide #lang button{min-height:2.125rem}}
+@media(min-aspect-ratio:11/10) and (min-width:560px) and (min-height:481px) and (pointer:coarse){html:not(.solo) #wd{width:44px;justify-items:end;padding-right:.375rem}}
 /* narrow screens in full screen: the date goes to a second line before it reaches the buttons; in Japanese the control row is tighter, so that the options button stays in it */
 @media(max-width:350px) and (pointer:fine){.solo .hz #clock{max-width:calc(100% - 13rem);word-break:keep-all}}
 @media(max-width:430px){.solo.rows:lang(ja) .ctl .row{gap:.3rem!important}.solo.rows:lang(ja) .ctl #play{min-width:3.2rem;padding:0 .4rem}.solo.rows:lang(ja) .ctl #prev,.solo.rows:lang(ja) .ctl #next{padding:0 .2rem}.solo.rows:lang(ja) .ctl #more{padding:0 .3rem}}
@@ -276,6 +290,7 @@ html.solo{overflow:hidden}
 <div class="row r2" id="r2"><div class="grp" id="vg" role="group" aria-labelledby="gv"><span class="gl" id="gv">View</span><div class="g" id="cam"><button id="orb" aria-pressed="false">Orbit</button><button data-c="eco" aria-label="YesHUE Eco" title="YesHUE Eco"><span class="fl">YesHUE Eco</span><span class="sl">Eco</span></button></div></div>
 <div class="grp" role="group" aria-labelledby="gd"><span class="gl" id="gd">Display</span><label class="cs" for="mv"><span>Flow shows</span><select id="mv" aria-label="What the moving flow shows"><option value="1">Water and sediment</option><option value="2">Sediment only</option></select></label><label class="cs" id="cs" for="pal"><span>Color scale</span><select id="pal" aria-label="Color scale"></select></label>
 <label class="ex" for="ex"><span>Height <b id="exv"></b></span><input type="range" id="ex" min="1" max="3" step="0.25" aria-label="Vertical exaggeration"></label></div></div></div></section>
+<button id="wd" aria-label="Enlarge the 3D panel" title="Enlarge the 3D panel (W)"><span><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 1.500 8.500 6 4 10.500"/></svg></span></button>
 <main class="b"><p class="ld l2">This page replays, hour by hour, a simulation of the debris flow that reached YesHUE Eco, a tourism facility in the mountains south of Hue City, Vietnam, on 27 October 2025.</p><div class="tabs" role="tablist" aria-label="Information panel"><button role="tab" id="t-ov" data-t="ov" aria-controls="p-ov">Overview</button><button role="tab" id="t-pt" data-t="pt" aria-controls="p-pt">Point</button><button role="tab" id="t-se" data-t="se" aria-controls="p-se">Section</button><button role="tab" id="t-ca" data-t="ca" aria-controls="p-ca">Case study</button><button role="tab" id="t-ab" data-t="ab" aria-controls="p-ab">About</button></div>
 <div class="pn" id="p-ov" role="tabpanel" aria-labelledby="t-ov"><section class="band fill"><h2>Rainfall and volumes at the selected time</h2>
 <div class="nums"><div><span>Rain in the past hour</span><b id="n0"></b></div><div><span>Cumulative rain</span><b id="n1"></b></div><div><span>Eroded volume</span><b id="n2"></b></div><div><span>Deposited volume</span><b id="n3"></b></div></div>
@@ -1447,7 +1462,8 @@ const hh=k=>String((5+k)%24).padStart(2,'0')+':00',dd=k=>26+Math.floor((5+k)/24)
 const calm=matchMedia('(prefers-reduced-motion:reduce)'),touch=matchMedia('(pointer:coarse)').matches,CL=touch?'Tap':'Click';
 // size of the interface relative to the reference screen, and whether the legend lies down
 const U=()=>Math.max(.86,parseFloat(getComputedStyle(document.documentElement).fontSize)/16);let hz=false;
-function place(){const e=$('view'),u=U(),h=e.clientWidth<520*u||e.clientHeight<372*u;if(h!==hz){hz=h;e.classList.toggle('hz',h);key()}else arrange();pan.style.setProperty('--pk',document.querySelector('.ctl').offsetHeight+(hz?$('key').offsetHeight+14*u:10)+'px')}
+function place(){const e=$('view'),u=U(),h=e.clientWidth<520*u||e.clientHeight<372*u;if(h!==hz){hz=h;e.classList.toggle('hz',h);key()}else arrange();const c=document.querySelector('.ctl').offsetHeight,l=$('loc'),a=172*u,g=e.clientWidth-a-l.offsetWidth-20*u,beside=!hz&&g>=340*u,set=(n,v)=>pan.style.setProperty(n,v);set('--pk',c+(hz?$('key').offsetHeight+14*u:10)+'px');
+ set('--wk',c+(hz?$('key').offsetHeight+14*u:beside?10:l.offsetHeight+18*u)+'px');set('--wx',beside?a+g/2+'px':'50%');set('--ww',beside?g-12*u+'px':'calc(100% - 2rem)')}
 // upright screens: while the page scrolls, the panel slides under the top edge; the model is fitted into the part that is left, and only Play and the time slider stay beside it
 function squeeze(){const up=!solo&&getComputedStyle(pan).position==='sticky',cut=up?Math.max(0,-pan.getBoundingClientRect().top):0,e=$('view'),head=e.offsetTop-(parseFloat(e.style.getPropertyValue('--cut'))||0),c=Math.max(0,cut-head),all=up?-parseFloat(getComputedStyle(pan).top):0;
  e.style.setProperty('--cut',Math.round(c)+'px');const s=up&&all>0&&cut>all*.6;if(s!==small){small=s;root.classList.toggle('cmp',s);if(s){$('r2').classList.remove('open');$('more').setAttribute('aria-expanded',false)}}}
@@ -1575,6 +1591,10 @@ const JA={
 "Show rain in proportion to the hourly rainfall":"時間雨量に応じた雨を表示",
 "Show the 3D panel in full screen":"3D画面を全画面表示",
 "Full screen (F)":"全画面表示（F）",
+"Enlarge the 3D panel":"3D画面を大きく表示",
+"Enlarge the 3D panel (W)":"3D画面を大きく表示（W）",
+"Return to the standard size":"標準の大きさに戻す",
+"Return to the standard size (W)":"標準の大きさに戻す（W）",
 "Full screen":"全画面",
 "Exit full screen (F)":"全画面表示を終了（F）",
 "Exit full screen":"全画面表示を終了",
@@ -1768,7 +1788,7 @@ const JA={
 "The map could not be loaded.":"地図を読み込めませんでした。"};
 const tr=(t,v)=>{let s=S.lang==='ja'?JA[t]:t;if(s===undefined){console.warn('no Japanese text: '+t);s=t}return v?s.replace(/\{(\w+)\}/g,(m,a)=>v[a]):s};
 const title=()=>$('lt').textContent=tr(S.c==='map'?'2D map of {n}':'3D terrain and {n}',{n:tr(LAY[S.layer].name)});
-const S={lang:'en',k:26,ex:1.5,pal:0,fp:0,layer:'dz',tab:'ov',pt:EN,sec:SEC[0],rain:false,mv:0,path:true,fk:1};
+const S={lang:'en',k:26,ex:1.5,pal:0,fp:0,layer:'dz',tab:'ov',pt:EN,sec:SEC[0],rain:false,mv:0,path:true,fk:1,wide:false};
 const rgb=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)),FLAT=[168,172,163];
 // classes and colors of the maps in the dissertation; class limits in m (elevation change)
 const NB=[.1,.5,1,1.5,1/0],PB=[.1,1,2,3,1/0],PAL=[{neg:['#c3e218','#95c61f','#64aa0f','#2d8e1c','#147218'],pos:['#fbde16','#febd20','#fe990d','#ff721a','#fe3c19']},
@@ -1983,6 +2003,13 @@ function mapB(){const e=$('mB').querySelector('svg'),W=e.clientWidth,H=e.clientH
 addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey||$('big').open)return;if(e.key==='Escape'&&pen){draft(false);setSec(old);return}
  if(e.target.closest&&e.target.closest('input,select,button'))return;if(e.key===' '){e.preventDefault();play()}else if(e.target.tagName!=='CANVAS'&&(e.key==='ArrowLeft'||e.key==='ArrowRight')){e.preventDefault();stop();go(S.k+(e.key==='ArrowLeft'?-1:1))}else if(e.key==='m'||e.key==='M')move2(S.mv?0:S.fk);else if(/^[1-5]$/.test(e.key))setLayer(Object.keys(LAY)[e.key-1])});
 {const r2=$('r2'),m=$('more'),set=o=>{r2.classList.toggle('open',o);m.setAttribute('aria-expanded',o)};m.onclick=()=>set(!r2.classList.contains('open'));addEventListener('pointerdown',e=>{if(!e.target.closest('#r2,#more'))set(false)});$('cam').addEventListener('click',()=>set(false));$('rs').addEventListener('click',()=>set(false));addEventListener('keydown',e=>{if(e.key==='Escape')set(false)})}
+// standard or wide 3D panel. The text at the top of the information panel stays in view when its lines break elsewhere; the view of the terrain follows from the new size of the frame
+const wideName=()=>{const n=S.wide?'Return to the standard size':'Enlarge the 3D panel';$('wd').title=tr(n+' (W)');$('wd').setAttribute('aria-label',tr(n))};
+const widen=v=>{const b=document.querySelector('.b'),top=()=>b.querySelector('.tabs').getBoundingClientRect().bottom,at=e=>e.getBoundingClientRect(),
+  q=b.scrollTop>0?[...b.querySelectorAll('.pn:not([hidden]) :is(h2,h3,h4,p,li,figure,figcaption,.bx,svg.tl,.pf2 svg,.nums)')].filter(q=>at(q).height&&at(q).bottom>top()+2&&at(q).top<at(b).bottom):[],e=q.find(q=>at(q).top>=top()-2)||q[0],d=e&&at(e).top-top();
+ S.wide=v;root.classList.toggle('wide',v);wideName();draw();if(e)b.scrollTop+=at(e).top-top()-d};
+$('wd').onclick=e=>{if(e.detail)$('wd').blur();widen(!S.wide)};
+addEventListener('keydown',e=>{if((e.key==='w'||e.key==='W')&&!e.repeat&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!$('big').open&&e.target.tagName!=='SELECT'&&$('wd').offsetWidth)widen(!S.wide)});
 // full screen of the 3D panel. Where the browser refuses (iPhone, some embedded pages) the panel fills the page instead
 let wake=()=>{},woke=()=>false;
 const fullName=()=>{$('full').title=tr(solo?'Exit full screen (F)':'Full screen (F)');$('full').setAttribute('aria-label',tr(solo?'Exit full screen':'Show the 3D panel in full screen'))};
@@ -2269,7 +2296,7 @@ async function more(l){const b=$('lay').querySelector(`[data-l="${l}"]`);try{con
 async function flow(){try{if(!Q.water||!Q.vel)throw Error('a layer is missing');const j=JSON.parse(await get('flow.json')),un=async a=>{const q=[null];let p=new Uint8Array(N);for(const t of a){const s=atob(t);if(s.length!==N)throw Error('incomplete');const c=new Uint8Array(N);for(let n=0;n<N;n++)c[n]=p[n]+s.charCodeAt(n);q.push(c);p=c;if(q.length%12===0)await new Promise(r=>setTimeout(r))}return q};
   W2={step:j.step,dir:await un(j.dir),conc:await un(j.conc)};flowPath();V&&V.field();if(S.mv)told2()}
  catch(e){const on=S.mv;move2(0,true);noFlow=$('mv').disabled=$('fl').disabled=$('pfb').disabled=true;flowPath();if(on&&!pen)$('pick').textContent=tr('The flow directions could not be loaded.')}}
-async function start(d){const fresh=!(d&&d.k!==undefined);if(!fresh)Object.assign(S,d);if(S.lang!==root.lang)speak(S.lang);$('ex').value=S.ex;$('exv').textContent=f(S.ex,2)+'×';wetOn();move2(S.mv,true);place();setLayer(S.layer);tab(S.tab);show();const ro=new ResizeObserver(draw);ro.observe(document.querySelector('.b'));
+async function start(d){const fresh=!(d&&d.k!==undefined);if(!fresh)Object.assign(S,d);root.classList.toggle('wide',!!S.wide);wideName();if(S.lang!==root.lang)speak(S.lang);$('ex').value=S.ex;$('exv').textContent=f(S.ex,2)+'×';wetOn();move2(S.mv,true);place();setLayer(S.layer);tab(S.tab);show();const ro=new ResizeObserver(draw);ro.observe(document.querySelector('.b'));
  try{const got=[0,0],say=i=>n=>{got[i]=n;$('msg').textContent=tr('Loading terrain and results… {n} KB',{n:f((got[0]+got[1])/1024)})};
   const[a,b]=await Promise.all([get('terrain.csv',say(0)),get('dz.csv',say(1))]);
   Z=Float32Array.from(a.trim().split(/[\n,]/),Number);if(Z.length!==N)throw Error('terrain is incomplete');
@@ -2285,7 +2312,7 @@ const UNI='https://www.gunma-u.ac.jp/';   // the two logos lead to the Japanese 
 function speak(l){const p=$('pick'),plain=p.textContent===HINT||p.textContent===soloHint();S.lang=l;root.lang=l;for(const a of document.querySelectorAll('.uni'))a.href=UNI+(l==='ja'?'':'english');document.title=l==='ja'?'ケーチェー土石流 3D':T0;for(const b of $('lang').children)b.setAttribute('aria-pressed',b.dataset.g===l);
  for(const[n,t,k]of TXT)n.data=l==='en'?t:t.replace(t.trim(),()=>tr(k));for(const[e,a,k]of ATT)e.setAttribute(a,tr(k));
  for(const q in LAY)$('c-'+q).setAttribute('aria-label',tr('{n} at the selected cell over 48 hours',{n:tr(LAY[q].row)}));
- $('play').textContent=tr(timer?'Pause':'Play');fullName();hints();flowKey();setLayer(S.layer);show();draw();V&&V.words();
+ $('play').textContent=tr(timer?'Pause':'Play');fullName();wideName();hints();flowKey();setLayer(S.layer);show();draw();V&&V.words();
  if(pen)ends();else if(plain||!V||V.last===null)p.textContent=solo?soloHint():HINT}
 $('lang').onclick=e=>{const b=e.target.closest('button');if(!b||b.dataset.g===S.lang)return;speak(b.dataset.g);
  // the choice goes into the address, so that the link can be shared, and is remembered on this device
